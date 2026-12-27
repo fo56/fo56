@@ -38,23 +38,23 @@ i like building systems end to end — auth, data, the interface, the boring par
 
 ### projects
 
-**sentinelops nexus** — mission planner with document search that runs entirely on local hardware.
+**hostelhub** — runs the everyday side of a student hostel: the mess menu, maintenance issues and feedback.
 
-the retrieval layer filters by role before the model sees anything, so out-of-scope documents are rejected at the vector query, not by asking the model to behave. answers below a similarity threshold short-circuit to a fallback instead of guessing. kanban board updates live over websockets. includes a stress-test suite that tries to leak documents across roles and reports whether the boundaries hold.
+multiple hostels on one backend, each seeing only its own data. students vote on dishes and rate meals, and a solver turns the votes, ratings, health and cost into weekly menu drafts for the admin to pick from. admins write menu rules in plain english, like "max 2 paneer per week", and check a preview before saving. maintenance issues are reported, tracked and closed with notes.
 
-`react` `fastapi` `mongodb` `chromadb` `ollama` `websockets`
+`typescript` `react` `express` `mongodb` `tailwind` `gemini`
 
-→ [repo](https://github.com/fo56/sentinelops-nexus) <!-- add link -->
+→ [repo](https://github.com/fo56/hostelHub)
 
 <br />
 
-**hostelhub** — hostel management for students, admins and maintenance staff, deployed and in use.
+**tvtime** — a personal tracker for shows and movies, built after the original tvtime shut down and there was nowhere else for the data to go.
 
-multiple hostels on one backend with strict data separation. students join through a qr code or a magic link instead of a password. they vote on mess dishes and rate meals, and the weekly menu is generated from those votes alongside cost and nutrition. maintenance issues are reported, assigned, and closed with notes, all updating live.
+the watch history is an append-only log, so rewatch something six times and all six are there. imports an old tvtime export and matches it to tmdb for posters and details. ratings, reviews, custom lists, a stats dashboard, and a recap page with a wall of posters for every month.
 
-`typescript` `react` `express` `mongodb` `socket.io` `tailwind`
+`typescript` `next.js` `fastapi` `postgresql` `docker`
 
-→ [repo](https://github.com/fo56/hostelHub) <!-- add link -->
+→ [repo](https://github.com/fo56/TVTime)
 
 <br />
 
@@ -64,17 +64,17 @@ invoices are read with ocr, canonicalised, then hashed with keccak256 and regist
 
 `next.js` `fastapi` `postgresql` `solidity` `hardhat` `ethers.js` `tesseract` `xgboost`
 
-→ [repo](https://github.com/fo56/Invoice-Chain) <!-- add link -->
+→ [repo](https://github.com/fo56/Invoice-Chain)
 
 <br />
 
-**ctrl** — a time tracker built around one screen: the whole day as 144 ten-minute blocks.
+**gullak & tijori** — purchase records for a shop: gullak is the phone app for staff, tijori is the admin console.
 
-you fill blocks in as the day goes, and the daily and weekly graphs show where the time actually went. has a full-screen focus timer, notes and a to-do list.
+staff photograph a supplier's bill and it becomes an editable form, with wrong totals and possible duplicates flagged before anyone approves it. owners see what is unpaid and overdue, and record payments. gullak works in hindi and english, and keeps entries made offline until they can be sent.
 
-`javascript` `firebase` `chart.js` `css`
+`python` `django` `htmx` `postgresql` `docker` `claude api`
 
-→ [repo](https://github.com/fo56/ctrl) <!-- add link -->
+private repo
 
 ---
 
